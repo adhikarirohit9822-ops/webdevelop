@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bean & Bloom Café - coffee, food and desserts.">
+<title>Bean & Bloom Café ⭐⭐⭐</title>
+
+<style>
+:root {
+  --coffee:#3b2418;
+  --coffee2:#6f432b;
+  --cream:#fffaf3;
+  --gold:#e8b86a;
+  --white:#fff;
+  --muted:#75685f;
+  --shadow:0 12px 35px rgba(55,31,18,.12);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:Arial, sans-serif; background:var(--cream); color:var(--coffee); line-height:1.6; }
+a { text-decoration:none; color:inherit; }
+button,input,select { font:inherit; }
+
+nav {
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:16px 7%; background:rgba(38,22,14,.96); color:#fff;
+  box-shadow:0 3px 18px rgba(0,0,0,.15);
+}
+.logo { color:var(--gold); font-size:24px; font-weight:800; }
+.nav-links { display:flex; gap:24px; list-style:none; }
+.nav-links a { color:#fff; font-weight:600; }
+.nav-links a:hover { color:var(--gold); }
+.cart-btn {
+  border:0; background:var(--gold); color:var(--coffee); padding:10px 16px;
+  border-radius:25px; cursor:pointer; font-weight:800;
+}
+
+.hero {
+  min-height:100vh; padding:130px 20px 80px; position:relative;
+  display:flex; align-items:center; justify-content:center; text-align:left;
+  color:#fff;
+  background:
+    linear-gradient(rgba(45,25,15,.64),rgba(45,25,15,.70)),
+    url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85")
+    center/cover fixed no-repeat;
+}
+.hero-inner { width:min(1120px,100%); display:grid; grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr); gap:60px; align-items:center; }
+.hero-content { max-width:850px; animation:rise 1.2s ease; }
+.stars { color:var(--gold); letter-spacing:5px; font-size:20px; }
+.hero h1 { font-size:clamp(52px,9vw,100px); margin:12px 0; }
+.hero p { font-size:20px; margin-bottom:28px; }
+.owner-card { justify-self:end; width:min(300px,100%); text-align:center; padding:28px 24px; border:1px solid rgba(255,255,255,.35); border-radius:22px; background:rgba(30,16,9,.42); backdrop-filter:blur(5px); animation:rise 1.2s .2s ease both; }
+.owner-photo { width:165px; height:165px; object-fit:cover; display:block; margin:0 auto 18px; border:5px solid var(--gold); border-radius:50%; }
+.owner-card small { color:var(--gold); text-transform:uppercase; letter-spacing:2px; font-weight:800; }
+.owner-card h2 { font-size:28px; margin-top:5px; }
+.btn {
+  display:inline-block; background:var(--gold); color:var(--coffee);
+  padding:14px 28px; border-radius:30px; font-weight:800;
+  transition:.3s; border:0; cursor:pointer;
+}
+.btn:hover { transform:translateY(-4px) scale(1.03); box-shadow:0 12px 25px rgba(0,0,0,.22); }
+
+section { padding:85px 7%; }
+.section-title { text-align:center; font-size:42px; margin-bottom:12px; }
+.section-subtitle { text-align:center; color:var(--muted); margin-bottom:38px; }
+
+.about-grid,.feature-grid {
+  max-width:1100px; margin:auto; display:grid;
+  grid-template-columns:repeat(3,1fr); gap:24px;
+}
+.feature {
+  background:#fff; padding:28px; border-radius:18px; text-align:center;
+  box-shadow:var(--shadow); transition:.3s;
+}
+.feature:hover { transform:translateY(-8px); }
+.feature .icon { font-size:38px; margin-bottom:10px; }
+
+#menu { background:#f5ede3; }
+.menu-tools {
+  max-width:1100px; margin:0 auto 22px; display:flex; gap:12px;
+  justify-content:center; flex-wrap:wrap;
+}
+.menu-tools input,.menu-tools select {
+  border:1px solid #e1d1c0; background:#fff; padding:14px 18px;
+  border-radius:28px; outline:none;
+}
+.menu-tools input { width:min(520px,90vw); }
+.menu-count { text-align:center; color:var(--muted); margin-bottom:28px; font-weight:700; }
+
+.menu-container {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px;
+}
+.menu-card {
+  background:#fff; border-radius:18px; overflow:hidden; box-shadow:var(--shadow);
+  transition:.35s; animation:fadeUp .5s ease both;
+}
+.menu-card:hover { transform:translateY(-9px); box-shadow:0 18px 40px rgba(55,31,18,.18); }
+.menu-card img { width:100%; height:190px; object-fit:cover; transition:.5s; display:block; }
+.menu-card:hover img { transform:scale(1.07); }
+.menu-info { padding:18px; }
+.menu-info small { color:var(--coffee2); font-weight:800; text-transform:uppercase; letter-spacing:1px; }
+.menu-info h3 { margin:6px 0; font-size:19px; }
+.menu-info p { color:var(--muted); min-height:48px; font-size:14px; }
+.price-row { display:flex; justify-content:space-between; align-items:center; margin-top:14px; }
+.price { color:#9b5d35; font-weight:900; font-size:19px; }
+.add-btn {
+  border:0; background:var(--coffee); color:#fff; border-radius:22px;
+  padding:9px 14px; cursor:pointer; font-weight:700;
+}
+.add-btn:hover { background:var(--coffee2); }
+
+.gallery {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-width:1100px; margin:auto;
+}
+.gallery img { width:100%; height:220px; object-fit:cover; border-radius:15px; transition:.4s; }
+.gallery img:hover { transform:scale(1.03); }
+
+.contact { background:var(--coffee); color:#fff; text-align:center; }
+.contact .section-subtitle { color:#ddd; }
+.contact-info { display:flex; justify-content:center; gap:30px; flex-wrap:wrap; margin-bottom:28px; }
+
+footer { background:#21130d; color:#ddd; text-align:center; padding:22px; }
+
+.cart-panel {
+  position:fixed; right:-420px; top:0; width:min(400px,92vw); height:100vh;
+  background:#fff; z-index:2000; box-shadow:-8px 0 30px rgba(0,0,0,.2);
+  transition:.35s; padding:24px; overflow:auto;
+}
+.cart-panel.open { right:0; }
+.cart-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+.close-cart { border:0; background:none; font-size:28px; cursor:pointer; }
+.cart-item { display:flex; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid #eee; }
+.cart-total { font-size:22px; font-weight:900; margin:22px 0; }
+.cart-overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:1500; display:none; }
+.cart-overlay.show { display:block; }
+
+@keyframes rise { from {opacity:0;transform:translateY(35px)} to {opacity:1;transform:none} }
+@keyframes fadeUp { from {opacity:0;transform:translateY(20px)} to {opacity:1;transform:none} }
+
+@media(max-width:800px) {
+  .nav-links { display:none; }
+  .about-grid,.feature-grid { grid-template-columns:1fr; }
+  .gallery { grid-template-columns:repeat(2,1fr); }
+  .hero { background-attachment:scroll; }
+  .hero-inner { grid-template-columns:1fr; gap:38px; text-align:center; }
+  .hero-content { margin:auto; }
+  .owner-card { justify-self:center; }
+}
+@media(max-width:500px) {
+  section { padding:65px 5%; }
+  .section-title { font-size:32px; }
+  .gallery { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#home">☕ THE HAVEN'S Café </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">🛒 Cart <span id="cartNumber">0</span></button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="stars">★ ★ ★</div>
+      <p>WELCOME TO</p>
+      <h1>THE HAVEN'S Café </h1>
+      <p>Fresh coffee • Delicious food • Beautiful moments</p>
+      <a class="btn" href="#menu">Explore Our Menu</a>
+    </div>
+    <div class="owner-card">
+      <img class="owner-photo" src=https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEvAgtMfVE3Lg8_o4EgVi_fS4pyrnlBgCMyvfn3t2b-aAOKdvJ5PTq483uG5Zxu64s9eBYiE1XpPokGtYbS8IFErrhDpy4F5OZUbFOndMiWMck_2xUDcGji0qYg8tbq1_bvC1-gufzFpjf16QycpDfOHuHVWcCbJJcgJ6JhcTh_jHp_M_Ub5XEjBUNbRE/w1684-h1069-p-k-no-nu/1000049563.png alt="Photo of the café owner">
+      <small>Founder &amp; Owner</small>
+      <h2>Rohit_yadav</h2>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">A Better Café Experience</h2>
+  <p class="section-subtitle">Good coffee, great food and a warm place to relax.</p>
+  <div class="feature-grid">
+    <div class="feature"><div class="icon">☕</div><h3>Fresh Coffee</h3><p>Carefully prepared coffee and specialty drinks.</p></div>
+    <div class="feature"><div class="icon">🍽️</div><h3>World Menu</h3><p>A huge selection of café favorites from around the world.</p></div>
+    <div class="feature"><div class="icon">✨</div><h3>Premium Service</h3><p>A clean, comfortable and welcoming café atmosphere.</p></div>
+  </div>
+</section>
+
+<section id="menu">
+  <h2 class="section-title">Our World Menu</h2>
+  <p class="section-subtitle">Search thousands of café-style menu choices.</p>
+  <div class="menu-tools">
+    <input id="searchMenu" type="text" placeholder="🔍 Search food or drinks...">
+    <select id="categoryFilter"><option value="all">All Categories</option></select>
+  </div>
+  <div class="menu-count" id="menuCount"></div>
+  <div class="menu-container" id="menuContainer"></div>
+</section>
+
+<section id="gallery">
+  <h2 class="section-title">Café Gallery</h2>
+  <p class="section-subtitle">A taste of the Bean & Bloom atmosphere.</p>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Coffee">
+    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80" alt="Cafe">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Cafe interior">
+    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80" alt="Coffee shop">
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Visit THE HAVEN'S Café </h2>
+  <p class="section-subtitle">Come for the coffee. Stay for the experience.</p>
+  <div class="contact-info">
+    <span>📍 Bharatpur, Nepal</span>
+    <span>📞 +977 9829985030</span>
+    <span>🕐 7:00 AM – 9:00 PM</span>
+  </div>
+  <a class="btn" href="tel:+9779800000000">Call the Café</a>
+</section>
+
+<footer>
+   2026 THE HAVEN'S Café • ★★★ Café Experience
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>🛒 Your Cart</h2>
+    <button class="close-cart" onclick="toggleCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-total">Total: Rs. <span id="cartTotal">0</span></div>
+  <button class="btn" style="width:100%" onclick="checkout()">Place Order</button>
+</aside>
+
+<script>
+const categories = {
+  Coffee: [
+    "Espresso",
+    "Americano",
+    "Cappuccino",
+    "Café Latte",
+    "Mocha",
+    "Flat White",
+    "Macchiato",
+    "Cortado",
+    "Affogato",
+    "Irish Coffee",
+    "Turkish Coffee",
+    "Vietnamese Coffee",
+    "Greek Coffee",
+    "Cold Brew",
+    "Iced Coffee",
+    "Caramel Latte",
+    "Vanilla Latte",
+    "Hazelnut Latte",
+    "Coconut Latte",
+    "Honey Latte"
+  ],
+
+  Tea: [
+    "Masala Chai",
+    "Milk Tea",
+    "Green Tea",
+    "Black Tea",
+    "Earl Grey",
+    "English Breakfast Tea",
+    "Lemon Tea",
+    "Ginger Tea",
+    "Mint Tea",
+    "Jasmine Tea",
+    "Matcha",
+    "Thai Tea",
+    "Turkish Tea",
+    "Moroccan Mint Tea",
+    "Kashmiri Tea",
+    "Bubble Tea",
+    "Peach Tea",
+    "Iced Tea",
+    "Chai Latte",
+    "Herbal Tea"
+  ],
+
+  Breakfast: [
+    "English Breakfast",
+    "American Breakfast",
+    "French Toast",
+    "Pancakes",
+    "Waffles",
+    "Belgian Waffles",
+    "Omelette",
+    "Cheese Omelette",
+    "Vegetable Omelette",
+    "Egg Sandwich",
+    "Egg Benedict",
+    "Avocado Toast",
+    "Breakfast Burrito",
+    "Breakfast Bowl",
+    "Granola Bowl",
+    "Yogurt Bowl",
+    "Croissant",
+    "Pain au Chocolat",
+    "Bagel",
+    "Breakfast Muffin"
+  ],
+
+  Pizza: [
+    "Margherita Pizza",
+    "Pepperoni Pizza",
+    "Chicken Pizza",
+    "BBQ Chicken Pizza",
+    "Hawaiian Pizza",
+    "Vegetable Pizza",
+    "Cheese Pizza",
+    "Mushroom Pizza",
+    "Four Cheese Pizza",
+    "Meat Lovers Pizza",
+    "Spicy Chicken Pizza",
+    "Tandoori Chicken Pizza",
+    "Paneer Pizza",
+    "Seafood Pizza",
+    "Mediterranean Pizza",
+    "Pesto Pizza",
+    "Garlic Pizza",
+    "Bacon Pizza",
+    "Mexican Pizza",
+    "Italian Pizza"
+  ],
+
+  Burgers: [
+    "Classic Burger",
+    "Cheese Burger",
+    "Chicken Burger",
+    "Crispy Chicken Burger",
+    "BBQ Burger",
+    "Double Cheese Burger",
+    "Mushroom Burger",
+    "Veggie Burger",
+    "Paneer Burger",
+    "Spicy Burger",
+    "Bacon Burger",
+    "Fish Burger",
+    "Avocado Burger",
+    "Mexican Burger",
+    "Hawaiian Burger",
+    "Grilled Chicken Burger",
+    "Smash Burger",
+    "Big Beef Burger",
+    "Café Burger",
+    "Special House Burger"
+  ],
+
+  Sandwiches: [
+    "Club Sandwich",
+    "Chicken Sandwich",
+    "Grilled Cheese Sandwich",
+    "Tuna Sandwich",
+    "Egg Sandwich",
+    "Veg Sandwich",
+    "Turkey Sandwich",
+    "Ham Sandwich",
+    "BLT Sandwich",
+    "Chicken Mayo Sandwich",
+    "Chicken Cheese Sandwich",
+    "Avocado Sandwich",
+    "Caprese Sandwich",
+    "Panini",
+    "Chicken Panini",
+    "Tuna Panini",
+    "Veg Panini",
+    "Philly Cheesesteak",
+    "Croque Monsieur",
+    "Croque Madame"
+  ],
+
+  Pasta: [
+    "Spaghetti Carbonara",
+    "Spaghetti Bolognese",
+    "Fettuccine Alfredo",
+    "Penne Arrabbiata",
+    "Penne Pasta",
+    "Chicken Alfredo",
+    "Lasagna",
+    "Mac and Cheese",
+    "Pesto Pasta",
+    "Seafood Pasta",
+    "Tomato Pasta",
+    "Creamy Mushroom Pasta",
+    "Chicken Pesto Pasta",
+    "Spicy Pasta",
+    "Four Cheese Pasta",
+    "Ravioli",
+    "Tortellini",
+    "Gnocchi",
+    "Carbonara",
+    "Creamy Chicken Pasta"
+  ],
+
+  Asian: [
+    "Chicken Momo",
+    "Veg Momo",
+    "Fried Momo",
+    "Chilli Momo",
+    "Jhol Momo",
+    "Chicken Chow Mein",
+    "Veg Chow Mein",
+    "Hakka Noodles",
+    "Pad Thai",
+    "Fried Rice",
+    "Chicken Fried Rice",
+    "Vegetable Fried Rice",
+    "Egg Fried Rice",
+    "Sushi",
+    "Chicken Teriyaki",
+    "Ramen",
+    "Udon",
+    "Tempura",
+    "Katsu Curry",
+    "Bibimbap"
+  ],
+
+  Indian: [
+    "Butter Chicken",
+    "Chicken Tikka",
+    "Chicken Tikka Masala",
+    "Chicken Curry",
+    "Tandoori Chicken",
+    "Paneer Tikka",
+    "Palak Paneer",
+    "Paneer Butter Masala",
+    "Dal Makhani",
+    "Dal Tadka",
+    "Chana Masala",
+    "Rajma",
+    "Biryani",
+    "Chicken Biryani",
+    "Mutton Biryani",
+    "Vegetable Biryani",
+    "Samosa",
+    "Pakora",
+    "Aloo Paratha",
+    "Naan"
+  ],
+
+  Nepalese: [
+    "Chicken Momo",
+    "Buff Momo",
+    "Veg Momo",
+    "Jhol Momo",
+    "Fried Momo",
+    "Chilli Momo",
+    "Thukpa",
+    "Chicken Thukpa",
+    "Veg Thukpa",
+    "Dal Bhat",
+    "Chicken Dal Bhat",
+    "Mutton Dal Bhat",
+    "Newari Khaja Set",
+    "Chatamari",
+    "Yomari",
+    "Sel Roti",
+    "Aloo Tama",
+    "Choila",
+    "Sekuwa",
+    "Thakali Set"
+  ],
+
+  Mexican: [
+    "Chicken Tacos",
+    "Beef Tacos",
+    "Veg Tacos",
+    "Fish Tacos",
+    "Chicken Burrito",
+    "Beef Burrito",
+    "Veg Burrito",
+    "Quesadilla",
+    "Chicken Quesadilla",
+    "Nachos",
+    "Loaded Nachos",
+    "Guacamole",
+    "Enchiladas",
+    "Churros",
+    "Mexican Rice",
+    "Fajitas",
+    "Chicken Fajitas",
+    "Beef Fajitas",
+    "Taco Bowl",
+    "Mexican Salad"
+  ],
+
+  Snacks: [
+    "French Fries",
+    "Cheese Fries",
+    "Loaded Fries",
+    "Chicken Wings",
+    "Chicken Nuggets",
+    "Onion Rings",
+    "Mozzarella Sticks",
+    "Garlic Bread",
+    "Cheese Garlic Bread",
+    "Potato Wedges",
+    "Spring Rolls",
+    "Samosa",
+    "Pakora",
+    "Chicken Strips",
+    "Popcorn Chicken",
+    "Nachos",
+    "Cheese Balls",
+    "Corn Dogs",
+    "Bruschetta",
+    "Mixed Snacks"
+  ],
+
+  Desserts: [
+    "Chocolate Cake",
+    "Cheesecake",
+    "Red Velvet Cake",
+    "Carrot Cake",
+    "Black Forest Cake",
+    "Tiramisu",
+    "Brownie",
+    "Chocolate Brownie",
+    "Ice Cream",
+    "Vanilla Ice Cream",
+    "Chocolate Ice Cream",
+    "Strawberry Ice Cream",
+    "Gelato",
+    "Panna Cotta",
+    "Crème Brûlée",
+    "Apple Pie",
+    "Banoffee Pie",
+    "Lemon Tart",
+    "Fruit Tart",
+    "Chocolate Tart"
+  ],
+
+  Bakery: [
+    "Croissant",
+    "Chocolate Croissant",
+    "Blueberry Muffin",
+    "Chocolate Muffin",
+    "Banana Muffin",
+    "Cinnamon Roll",
+    "Donut",
+    "Chocolate Donut",
+    "Glazed Donut",
+    "Bagel",
+    "Cheese Bagel",
+    "Garlic Bread",
+    "Baguette",
+    "Focaccia",
+    "Danish Pastry",
+    "Apple Danish",
+    "Cinnamon Bread",
+    "Banana Bread",
+    "Chocolate Bread",
+    "Fresh Cookies"
+  ],
+
+  Shakes: [
+    "Chocolate Shake",
+    "Vanilla Shake",
+    "Strawberry Shake",
+    "Mango Shake",
+    "Banana Shake",
+    "Oreo Shake",
+    "Caramel Shake",
+    "Coffee Shake",
+    "Peanut Butter Shake",
+    "Nutella Shake",
+    "Blueberry Shake",
+    "Pineapple Shake",
+    "Coconut Shake",
+    "Avocado Shake",
+    "Mixed Berry Shake",
+    "Chocolate Banana Shake",
+    "Strawberry Banana Shake",
+    "Mango Banana Shake",
+    "Coffee Caramel Shake",
+    "House Special Shake"
+  ],
+
+  Smoothies: [
+    "Mango Smoothie",
+    "Strawberry Smoothie",
+    "Banana Smoothie",
+    "Blueberry Smoothie",
+    "Mixed Berry Smoothie",
+    "Pineapple Smoothie",
+    "Papaya Smoothie",
+    "Watermelon Smoothie",
+    "Kiwi Smoothie",
+    "Peach Smoothie",
+    "Avocado Smoothie",
+    "Coconut Smoothie",
+    "Green Smoothie",
+    "Tropical Smoothie",
+    "Berry Blast",
+    "Mango Passion Smoothie",
+    "Strawberry Banana Smoothie",
+    "Pineapple Coconut Smoothie",
+    "Apple Smoothie",
+    "House Smoothie"
+  ],
+
+  Juices: [
+    "Orange Juice",
+    "Apple Juice",
+    "Mango Juice",
+    "Pineapple Juice",
+    "Watermelon Juice",
+    "Carrot Juice",
+    "Beetroot Juice",
+    "Lemon Juice",
+    "Lime Juice",
+    "Guava Juice",
+    "Papaya Juice",
+    "Pomegranate Juice",
+    "Grape Juice",
+    "Passion Fruit Juice",
+    "Mixed Fruit Juice",
+    "Fresh Fruit Juice",
+    "Cucumber Juice",
+    "Ginger Lemon Juice",
+    "Mint Lemonade",
+    "Fresh Lemonade"
+  ],
+
+  Salads: [
+    "Greek Salad",
+    "Caesar Salad",
+    "Garden Salad",
+    "Chicken Salad",
+    "Tuna Salad",
+    "Avocado Salad",
+    "Fruit Salad",
+    "Mediterranean Salad",
+    "Pasta Salad",
+    "Potato Salad",
+    "Thai Salad",
+    "Asian Salad",
+    "Quinoa Salad",
+    "Green Salad",
+    "Cucumber Salad",
+    "Tomato Salad",
+    "Corn Salad",
+    "Bean Salad",
+    "Chicken Caesar Salad",
+    "House Special Salad"
+  ]
+};
+
+const images = [
+  "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80"
+];
+
+const menuItems = [];
+let id = 1;
+
+Object.entries(categories).forEach(([category, foods]) => {
+  foods.forEach((food, index) => {
+    const variations = [
+      "Classic","Special","Premium","Chef's Special","House Style",
+      "Spicy","Creamy","Grilled","Crispy","Deluxe","Fresh",
+      "Traditional","Signature","Large","Mini","Extra Cheese",
+      "Family","Royal","Healthy","Café Special"
+    ];
+
+    variations.forEach((variation, vIndex) => {
+      menuItems.push({
+        id:id++,
+        name:`${variation} ${food}`,
+        category,
+        description:`Freshly prepared ${variation.toLowerCase()} ${food.toLowerCase()} made with quality ingredients.`,
+        price:100 + ((index + vIndex) * 25) % 650,
+        image:images[(id + index + vIndex) % images.length]
+      });
+    });
+  });
+});
+
+const menuContainer = document.getElementById("menuContainer");
+const searchMenu = document.getElementById("searchMenu");
+const categoryFilter = document.getElementById("categoryFilter");
+const menuCount = document.getElementById("menuCount");
+
+Object.keys(categories).forEach(category => {
+  const option=document.createElement("option");
+  option.value=category;
+  option.textContent=category;
+  categoryFilter.appendChild(option);
+});
+
+function displayMenu() {
+  const search=searchMenu.value.toLowerCase();
+  const category=categoryFilter.value;
+
+  const filtered=menuItems.filter(item =>
+    (item.name.toLowerCase().includes(search) ||
+     item.description.toLowerCase().includes(search)) &&
+    (category==="all" || item.category===category)
+  );
+
+  menuContainer.innerHTML="";
+
+  filtered.forEach(item => {
+    const card=document.createElement("article");
+    card.className="menu-card";
+    card.innerHTML=`
+      <img src="${item.image}" alt="${item.name}" loading="lazy">
+      <div class="menu-info">
+        <small>${item.category}</small>
+        <h3>${item.name}</h3>
+        <p>${item.description}</p>
+        <div class="price-row">
+          <span class="price">Rs. ${item.price}</span>
+          <button class="add-btn" onclick="addToCart(${item.id})">+ Add</button>
+        </div>
+      </div>`;
+    menuContainer.appendChild(card);
+  });
+
+  menuCount.textContent=`${filtered.length} menu items available`;
+}
+
+searchMenu.addEventListener("input",displayMenu);
+categoryFilter.addEventListener("change",displayMenu);
+
+let cart=[];
+
+function addToCart(id) {
+  const item=menuItems.find(x=>x.id===id);
+  cart.push(item);
+  renderCart();
+}
+
+function renderCart() {
+  document.getElementById("cartNumber").textContent=cart.length;
+
+  const box=document.getElementById("cartItems");
+
+  if(!cart.length) {
+    box.innerHTML="<p>Your cart is empty.</p>";
+  } else {
+    box.innerHTML=cart.map((item,index)=>`
+      <div class="cart-item">
+        <span>${item.name}</span>
+        <strong>Rs. ${item.price}</strong>
+      </div>`).join("");
+  }
+
+  const total=cart.reduce((sum,item)=>sum+item.price,0);
+  document.getElementById("cartTotal").textContent=total;
+}
+
+function toggleCart() {
+  document.getElementById("cartPanel").classList.toggle("open");
+  document.getElementById("cartOverlay").classList.toggle("show");
+}
+
+function checkout() {
+  if(!cart.length) {
+    alert("Please add an item to your cart first.");
+    return;
+  }
+  alert("Thank you! Your order has been received. Please contact the café to confirm payment and delivery/pickup.");
+}
+
+displayMenu();
+renderCart();
+</script>
+
+</body>
+</html>
